@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-id="th-modified">LUMIXART – Luminarie Salentine Artigianali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #FFFFFF; --off-white: #F8F6F2;
+      --gold: #C8A96E; --gold-dark: #A8894E;
+      --navy: #1C2B3A; --text: #2C2C2C;
+      --text-mid: #555; --text-light: #888; --border: #E5E0D8;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+    nav { position: fixed; top:0; left:0; right:0; z-index:200; background:var(--white); border-bottom:1px solid var(--border); padding:0 4rem; height:72px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 16px rgba(0,0,0,.06); }
+    .nav-logo { display:flex; align-items:center; gap:.7rem; text-decoration:none; }
+    .nav-logo-name { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; letter-spacing:.08em; color:var(--navy); line-height:1; }
+    .nav-logo-sub { font-size:.6rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); margin-top:3px; display:block; }
+    .nav-links { display:flex; align-items:center; gap:2.2rem; list-style:none; }
+    .nav-links a { font-size:.85rem; color:var(--text-mid); text-decoration:none; padding-bottom:3px; border-bottom:2px solid transparent; transition:color .2s,border-color .2s; }
+    .nav-links a:hover { color:var(--navy); border-bottom-color:var(--gold); }
+    .nav-actions { display:flex; align-items:center; gap:.8rem; }
+    .nav-btn-catalog { display:flex; align-items:center; gap:.5rem; background:var(--gold); color:var(--white); padding:.6rem 1.4rem; border-radius:50px; font-size:.82rem; font-weight:700; cursor:pointer; border:none; transition:background .2s; white-space:nowrap; }
+    .nav-btn-catalog:hover { background:var(--gold-dark); }
+    .nav-btn { display:flex; align-items:center; gap:.5rem; background:var(--navy); color:var(--white); padding:.6rem 1.4rem; border-radius:50px; font-size:.82rem; font-weight:700; cursor:pointer; border:none; transition:background .2s; white-space:nowrap; }
+    .nav-btn:hover { background:var(--gold); }
+    .hero { margin-top:72px; position:relative; height:500px; overflow:hidden; }
+    .hero-bg { width:100%; height:100%; background:linear-gradient(120deg,#B8A070 0%,#D4B880 25%,#E8CC90 45%,#C8A060 65%,#906030 85%,#604020 100%); position:relative; }
+    .hero-bg::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 55% 70% at 78% 45%,rgba(255,230,150,.45) 0%,transparent 60%); }
+    .hero-lanterns { position:absolute; right:6%; top:0; bottom:0; display:flex; align-items:center; gap:3rem; }
+    .hlant { display:flex; flex-direction:column; align-items:center; animation:sway 4s ease-in-out infinite; transform-origin:top center; }
+    .hlant:nth-child(1){animation-delay:-1.8s;} .hlant:nth-child(3){animation-delay:-3.2s;}
+    .hlant-wire { width:1px; background:rgba(255,255,255,.45); }
+    .hlant-body { border-radius:5px; position:relative; }
+    .hlant-body::after { content:''; position:absolute; inset:-35%; border-radius:50%; animation:flicker 2.5s ease-in-out infinite; }
+    .hl1 .hlant-wire{height:50px;} .hl1 .hlant-body{width:62px;height:82px;background:linear-gradient(135deg,#FFE070,#D08010);box-shadow:0 0 50px 12px rgba(255,200,40,.75);} .hl1 .hlant-body::after{background:radial-gradient(circle,rgba(255,230,80,.55) 0%,transparent 70%);}
+    .hl2 .hlant-wire{height:70px;} .hl2 .hlant-body{width:50px;height:68px;background:linear-gradient(135deg,#FFD050,#C07010);box-shadow:0 0 35px 8px rgba(255,180,30,.65);} .hl2 .hlant-body::after{background:radial-gradient(circle,rgba(255,200,60,.45) 0%,transparent 70%);animation-delay:-1s;}
+    .hl3 .hlant-wire{height:38px;} .hl3 .hlant-body{width:44px;height:58px;background:linear-gradient(135deg,#FFC040,#A06010);box-shadow:0 0 28px 7px rgba(255,160,20,.6);} .hl3 .hlant-body::after{background:radial-gradient(circle,rgba(255,180,40,.38) 0%,transparent 70%);animation-delay:-2.2s;}
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(to right,rgba(18,12,4,.6) 0%,rgba(18,12,4,.28) 52%,rgba(18,12,4,.04) 100%); }
+    .hero-content { position:absolute; top:50%; left:0; transform:translateY(-50%); padding:0 4rem; max-width:600px; animation:fadeUp .9s ease both; }
+    .hero-content h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:600; line-height:1.25; color:var(--white); margin-bottom:1rem; }
+    .hero-divider { width:50px; height:2px; background:var(--gold); margin-bottom:1.2rem; }
+    .hero-content p { font-size:.97rem; font-weight:300; line-height:1.8; color:rgba(255,255,255,.88); margin-bottom:2rem; }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+    .btn-hero { display:inline-flex; align-items:center; gap:.6rem; background:var(--navy); color:var(--white); padding:.85rem 2rem; border-radius:50px; font-size:.82rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:none; cursor:pointer; transition:background .2s,transform .2s; }
+    .btn-hero:hover { background:var(--gold); transform:translateY(-2px); }
+    .btn-hero-catalog { display:inline-flex; align-items:center; gap:.6rem; background:var(--gold); color:var(--white); padding:.85rem 2rem; border-radius:50px; font-size:.82rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:none; cursor:pointer; transition:background .2s,transform .2s; }
+    .btn-hero-catalog:hover { background:var(--gold-dark); transform:translateY(-2px); }
+    .chi-siamo { padding:5rem 4rem; display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:center; }
+    .section-label { display:flex; align-items:center; margin-bottom:1.3rem; }
+    .section-label-bar { width:4px; height:2rem; background:var(--gold); margin-right:1rem; border-radius:2px; flex-shrink:0; }
+    .section-label h2 { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:600; color:var(--navy); }
+    .chi-text p { font-size:.92rem; line-height:1.85; color:var(--text-mid); margin-bottom:1rem; }
+    .chi-img { border-radius:12px; overflow:hidden; box-shadow:0 12px 50px rgba(0,0,0,.1); aspect-ratio:4/3; }
+    .chi-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .colori { padding:5rem 4rem; background:linear-gradient(120deg,#A8894E 0%,#C8A96E 30%,#E0C080 55%,#C8A96E 75%,#A8894E 100%); }
+    .colori .line-deco { color:var(--navy); }
+    .colori .line-deco::before,.colori .line-deco::after { background:var(--navy); }
+    .colori .section-title-center h2 { color:var(--navy); }
+    .colori-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-top:3rem; }
+    .colori-foto { border-radius:14px; overflow:hidden; box-shadow:0 16px 60px rgba(0,0,0,.25); aspect-ratio:4/3; }
+    .colori-foto img { width:100%; height:100%; object-fit:cover; display:block; }
+    .colori-lista { display:flex; flex-direction:column; gap:.6rem; }
+    .colore-item { display:flex; align-items:center; gap:1rem; padding:.65rem 1rem; border-radius:8px; background:rgba(28,43,58,.06); border:1px solid rgba(28,43,58,.12); transition:background .2s,border-color .2s; }
+    .colore-item:hover { background:rgba(28,43,58,.12); border-color:rgba(28,43,58,.22); }
+    .colore-dot { width:22px; height:22px; border-radius:50%; flex-shrink:0; box-shadow:0 0 8px 2px rgba(0,0,0,.25); }
+    .colore-nome { font-size:.88rem; font-weight:600; color:var(--navy); letter-spacing:.04em; text-transform:capitalize; }
+    .colore-flash .colore-dot { animation:flash 0.6s steps(1,end) infinite; }
+    .colore-nota { font-size:.72rem; color:rgba(28,43,58,.55); margin-left:auto; font-style:italic; }
+    @keyframes flash { 0%,100%{background:#ddeeff;box-shadow:0 0 14px 5px rgba(200,225,255,.9);opacity:1;} 50%{background:#2a2a2a;box-shadow:none;opacity:.15;} }
+    .servizi { background:var(--off-white); padding:5rem 4rem; }
+    .section-title-center { text-align:center; margin-bottom:3rem; }
+    .line-deco { display:flex; align-items:center; justify-content:center; gap:1rem; color:var(--gold); font-size:.75rem; letter-spacing:.3em; text-transform:uppercase; margin-bottom:.7rem; }
+    .line-deco::before,.line-deco::after { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+    .section-title-center h2 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:600; color:var(--navy); }
+    .servizi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; }
+    .servizio-card { background:var(--white); border-radius:10px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.06); transition:transform .3s,box-shadow .3s; }
+    .servizio-card:hover { transform:translateY(-6px); box-shadow:0 12px 40px rgba(0,0,0,.12); }
+    .servizio-img { height:160px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .servizio-img img { width:100%; height:100%; object-fit:cover; }
+    .servizio-body { padding:2rem 1.4rem 1.6rem; text-align:center; }
+    .servizio-body h3 { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:600; color:var(--navy); margin-bottom:.6rem; }
+    .servizio-body p { font-size:.82rem; color:var(--text-light); line-height:1.7; }
+    .rep { padding:3rem 4rem; display:grid; grid-template-columns:240px 1fr auto; gap:2.5rem; align-items:center; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+    .rep-img { border-radius:10px; height:130px; overflow:hidden; }
+    .rep-img img { width:100%; height:100%; object-fit:cover; border-radius:10px; }
+    .rep-center { display:flex; align-items:flex-start; gap:1.2rem; }
+    .rep-ico { width:52px; height:52px; border-radius:50%; background:var(--off-white); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; margin-top:4px; }
+    .rep-text h3 { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:600; color:var(--navy); margin-bottom:.5rem; }
+    .rep-text p { font-size:.88rem; color:var(--text-mid); line-height:1.7; }
+    .btn-wa { display:flex; align-items:center; gap:.6rem; padding:.85rem 1.6rem; border-radius:50px; border:2px solid var(--navy); background:transparent; color:var(--navy); font-size:.82rem; font-weight:700; cursor:pointer; transition:background .2s,color .2s; white-space:nowrap; }
+    .btn-wa:hover { background:var(--navy); color:var(--white); }
+    .perche { padding:5rem 4rem; background:var(--off-white); }
+    .perche-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:3rem; }
+    .perche-card { background:var(--white); border-radius:10px; padding:2.2rem; border:1px solid var(--border); transition:border-color .2s,box-shadow .2s; }
+    .perche-card:hover { border-color:var(--gold); box-shadow:0 6px 30px rgba(200,169,110,.12); }
+    .perche-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+    .perche-card h3 { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:600; color:var(--navy); margin-bottom:.6rem; }
+    .perche-card p { font-size:.85rem; color:var(--text-mid); line-height:1.75; }
+    footer { background:var(--gold); padding:2.5rem 4rem; }
+    .footer-grid { display:grid; grid-template-columns:repeat(3,1fr); align-items:center; border-bottom:1px solid rgba(28,43,58,.2); padding-bottom:2rem; margin-bottom:1.5rem; }
+    .footer-col { display:flex; align-items:center; gap:1rem; padding:0 2rem; }
+    .footer-col:first-child { padding-left:0; }
+    .footer-col:not(:first-child) { border-left:1px solid rgba(28,43,58,.2); }
+    .f-icon { font-size:1.3rem; color:var(--navy); flex-shrink:0; }
+    .f-txt strong { display:block; font-size:.85rem; font-weight:700; color:var(--navy); margin-bottom:.2rem; }
+    .f-txt span { font-size:.78rem; color:rgba(28,43,58,.72); }
+    .f-txt a { color:var(--navy); }
+    .footer-bottom { text-align:center; font-size:.75rem; color:rgba(28,43,58,.65); }
+    .modal-overlay { display:none; position:fixed; inset:0; z-index:300; background:rgba(12,20,28,.75); backdrop-filter:blur(6px); align-items:flex-start; justify-content:center; overflow-y:auto; padding:2rem 1rem; }
+    .modal-overlay.open { display:flex; animation:fadeIn .25s ease; }
+    .modal-preventivo { background:var(--white); border-radius:12px; width:min(540px,92vw); padding:3rem; position:relative; animation:slideUp .3s ease; box-shadow:0 30px 80px rgba(0,0,0,.25); margin:auto; }
+    .modal-close { position:absolute; top:1.2rem; right:1.2rem; background:var(--off-white); border:none; border-radius:50%; width:34px; height:34px; font-size:1rem; cursor:pointer; color:var(--text-mid); transition:background .2s; }
+    .modal-close:hover { background:var(--border); }
+    .modal-preventivo h3 { font-family:'Playfair Display',serif; font-size:1.6rem; color:var(--navy); margin-bottom:.4rem; }
+    .modal-sub { font-size:.88rem; color:var(--text-mid); line-height:1.6; margin-bottom:1.8rem; }
+    .form-group { margin-bottom:1.1rem; }
+    .form-group label { display:block; font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--text-mid); margin-bottom:.45rem; }
+    .form-group input,.form-group select,.form-group textarea { width:100%; padding:.75rem 1rem; border:1px solid var(--border); border-radius:6px; font-family:'Lato',sans-serif; font-size:.9rem; color:var(--text); outline:none; transition:border-color .2s; appearance:none; background:var(--white); }
+    .form-group input:focus,.form-group select:focus,.form-group textarea:focus { border-color:var(--gold); }
+    .form-group textarea { min-height:90px; resize:vertical; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .btn-submit { width:100%; margin-top:.5rem; background:var(--navy); color:var(--white); border:none; border-radius:50px; padding:1rem; font-size:.85rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; transition:background .2s; }
+    .btn-submit:hover { background:var(--gold); }
+    .success-msg { display:none; text-align:center; padding:1.5rem 0; }
+    .success-msg .s-icon { font-size:3rem; margin-bottom:1rem; display:block; }
+    .success-msg h4 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--navy); margin-bottom:.5rem; }
+    .success-msg p { font-size:.88rem; color:var(--text-mid); }
+    .modal-catalogo { background:var(--white); border-radius:16px; width:min(1100px,96vw); padding:2.5rem; position:relative; animation:slideUp .3s ease; box-shadow:0 30px 80px rgba(0,0,0,.3); margin:auto; }
+    .modal-cat-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:2rem; padding-bottom:1.2rem; border-bottom:1px solid var(--border); gap:1rem; }
+    .modal-cat-header h2 { font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:600; color:var(--navy); }
+    .modal-cat-header p { font-size:.82rem; color:var(--text-light); margin-top:.3rem; }
+    .modal-cat-close { background:var(--off-white); border:none; border-radius:50%; width:36px; height:36px; font-size:1rem; cursor:pointer; color:var(--text-mid); transition:background .2s; flex-shrink:0; }
+    .modal-cat-close:hover { background:var(--border); }
+    .catalogo-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:1.2rem; }
+    .prod-card { border-radius:10px; overflow:hidden; border:1px solid var(--border); transition:transform .25s,box-shadow .25s,border-color .25s; background:var(--white); }
+    .prod-card:hover { transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,.1); border-color:var(--gold); }
+    .prod-img-wrap { width:100%; aspect-ratio:1/1; overflow:hidden; background:linear-gradient(135deg,#FFF5D0,#FFDD80 50%,#EEC850 100%); display:flex; align-items:center; justify-content:center; font-size:2.8rem; }
+    .prod-img-wrap img { width:100%; height:100%; object-fit:cover; display:block; }
+    .prod-body { padding:.85rem; }
+    .prod-name { font-family:'Playfair Display',serif; font-size:.88rem; font-weight:600; color:var(--navy); margin-bottom:.5rem; line-height:1.3; }
+    .prod-details { display:flex; flex-direction:column; gap:.2rem; margin-bottom:.55rem; }
+    .prod-detail { font-size:.72rem; color:var(--text-light); }
+    .prod-price { font-size:1rem; font-weight:700; color:var(--gold-dark); }
+    .prod-btn { width:100%; margin-top:.6rem; padding:.45rem; border-radius:50px; border:1.5px solid var(--navy); background:transparent; color:var(--navy); font-size:.72rem; font-weight:700; cursor:pointer; transition:background .2s,color .2s; }
+    .prod-btn:hover { background:var(--navy); color:var(--white); }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes fadeIn { from{opacity:0;}to{opacity:1;} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+    @keyframes sway { 0%,100%{transform:rotate(-2.5deg);}50%{transform:rotate(2.5deg);} }
+    @keyframes flicker { 0%,100%{opacity:.75;transform:scale(1);}40%{opacity:1;transform:scale(1.08);}70%{opacity:.85;transform:scale(.96);} }
+    @media(max-width:900px){
+      nav{padding:0 1rem;} .nav-links{display:none;} .nav-actions{gap:.4rem;} .nav-btn-catalog{font-size:.72rem;padding:.5rem .8rem;} .nav-btn{font-size:.72rem;padding:.5rem .8rem;}
+      .hero-content{padding:0 1.5rem;} .hero-lanterns{display:none;}
+      .hero-btns{flex-direction:column;align-items:flex-start;}
+      .chi-siamo{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem;}
+      .colori{padding:3rem 1.5rem;} .colori-inner{grid-template-columns:1fr;gap:2rem;}
+      .servizi,.perche{padding:3rem 1.5rem;} .servizi-grid{grid-template-columns:1fr 1fr;}
+      .rep{grid-template-columns:1fr;padding:2.5rem 1.5rem;} .rep-img{display:none;}
+      .perche-grid{grid-template-columns:1fr;}
+      footer{padding:2rem 1.5rem;} .footer-grid{grid-template-columns:1fr;gap:1.5rem;}
+      .footer-col{padding:0!important;border:none!important;}
+      .form-row{grid-template-columns:1fr;}
+      .catalogo-grid{grid-template-columns:repeat(2,1fr);}
+      .modal-catalogo{padding:1.5rem 1rem;}
+    }
+    @media(max-width:480px){ .catalogo-grid{grid-template-columns:repeat(2,1fr);gap:.7rem;} }
+  </style>
+<meta property="og:title" content="LUMIXART – Luminarie Salentine Artigianali" data-id="th-modified">
+<meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified">
+<meta property="og:url" content="https://lumixartsalento.tiiny.site/" data-id="th-modified">
+<meta property="og:type" content="website" data-id="th-modified">
+<script type="text/javascript" src="https://tiiny.host/ad-script.js"></script>
+<script defer data-domain="lumixartsalento.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script>
+</head>
+<body>
+ 
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="https://lumixartsalento.tiiny.site/logo.png" alt="Logo LUMIXART" style="height:40px;width:auto;">
+    <span>
+      <span class="nav-logo-name">LUMIXART</span>
+      <span class="nav-logo-sub">Luminarie Salentine</span>
+    </span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#chi-siamo">Chi siamo</a></li>
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button id="btn-open-catalog" class="nav-btn-catalog">📖&nbsp;&nbsp;Catalogo</button>
+    <button id="btn-open-modal" class="nav-btn">📞&nbsp;&nbsp;Richiedi Preventivo</button>
+  </div>
+</nav>
+ 
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-lanterns">
+      <div class="hlant hl2"><div class="hlant-wire"></div><div class="hlant-body"></div></div>
+      <div class="hlant hl1"><div class="hlant-wire"></div><div class="hlant-body"></div></div>
+      <div class="hlant hl3"><div class="hlant-wire"></div><div class="hlant-body"></div></div>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Luminarie artigianali<br>che raccontano<br>la tua storia</h1>
+    <div class="hero-divider"></div>
+    <p>Luminarie salentine fatte a mano e su misura, per illuminare i tuoi momenti piu preziosi con la magia della tradizione pugliese.</p>
+    <div class="hero-btns">
+      <button id="btn-open-catalog-2" class="btn-hero-catalog">📖 Sfoglia il catalogo</button>
+      <button id="btn-scroll-servizi" class="btn-hero">Scopri i nostri prodotti</button>
+    </div>
+  </div>
+</section>
+ 
+<section class="chi-siamo" id="chi-siamo">
+  <div class="chi-text">
+    <div class="section-label">
+      <div class="section-label-bar"></div>
+      <h2>Chi siamo</h2>
+    </div>
+    <p>LumixArt nasce nel cuore del Salento, dove la luce e tradizione, arte e identità.</p>
+    <p>Ogni creazione è fatta a mano con cura, combinando materiali autentici e design contemporaneo, per dare vita a opere luminose che raccontano emozioni.</p>
+    <p>Che si tratti di un matrimonio, un evento speciale o uno spazio da valorizzare, trasformiamo ogni idea in luce.</p>
+    <p>Crediamo nella bellezza delle cose fatte con passione, dove ogni luminaria diventa un pezzo unico, capace di rendere ogni ambiente suggestivo e indimenticabile.</p>
+  </div>
+  <div class="chi-img">
+    <img src="https://lumixartsalento.tiiny.site/girasole.jpeg" alt="Luminarie artigianali">
+  </div>
+</section>
+ 
+<section class="colori">
+  <div class="section-title-center">
+    <div class="line-deco">Le nostre lampadine</div>
+    <h2>Colori disponibili</h2>
+  </div>
+  <div class="colori-inner">
+    <div class="colori-foto">
+      <img src="https://lumixartsalento.tiiny.site/luci.jpeg" alt="Tutti i colori delle nostre lampadine">
+    </div>
+    <div class="colori-lista">
+      <div class="colore-item"><span class="colore-dot" style="background:#1a1aff;box-shadow:0 0 10px 3px rgba(26,26,255,.5)"></span><span class="colore-nome">Blu</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#5b8fff;box-shadow:0 0 10px 3px rgba(91,143,255,.5)"></span><span class="colore-nome">Celeste</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#8b2fc9;box-shadow:0 0 10px 3px rgba(139,47,201,.5)"></span><span class="colore-nome">Viola</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#f5f0ff;border:1px solid rgba(200,200,220,.5);box-shadow:0 0 10px 3px rgba(220,220,255,.6)"></span><span class="colore-nome">Bianco freddo</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#fffae0;border:1px solid rgba(220,200,120,.4);box-shadow:0 0 10px 3px rgba(255,240,160,.6)"></span><span class="colore-nome">Bianco caldo</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#22c55e;box-shadow:0 0 10px 3px rgba(34,197,94,.5)"></span><span class="colore-nome">Verde</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#facc15;box-shadow:0 0 10px 3px rgba(250,204,21,.5)"></span><span class="colore-nome">Giallo</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#f97316;box-shadow:0 0 10px 3px rgba(249,115,22,.5)"></span><span class="colore-nome">Arancione</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#f43f5e;box-shadow:0 0 10px 3px rgba(244,63,94,.5)"></span><span class="colore-nome">Rosa</span></div>
+      <div class="colore-item"><span class="colore-dot" style="background:#dc2626;box-shadow:0 0 10px 3px rgba(220,38,38,.5)"></span><span class="colore-nome">Rosso</span></div>
+      <div class="colore-item colore-flash"><span class="colore-dot" style="background:#ddeeff;"></span><span class="colore-nome">Flash</span><span class="colore-nota">lampeggiante bianco freddo</span></div>
+    </div>
+  </div>
+</section>
+ 
+<section class="servizi" id="servizi">
+  <div class="section-title-center">
+    <div class="line-deco">I nostri prodotti</div>
+    <h2>Cosa realizziamo</h2>
+  </div>
+  <div class="servizi-grid">
+    <div class="servizio-card">
+      <div class="servizio-img"><img src="https://lumixartsalento.tiiny.site/luminaria.png" alt="Luminarie Tradizionali"></div>
+      <div class="servizio-body"><h3>Luminarie Tradizionali</h3><p>Riproduzioni fedeli delle antiche luminarie salentine in ferro battuto e vetro soffiato.</p></div>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-img"><img src="https://lumixartsalento.tiiny.site/misura.png" alt="Creazioni su Misura"></div>
+      <div class="servizio-body"><h3>Creazioni su Misura</h3><p>Progettiamo insieme forma, colori e dimensioni per un pezzo unico e personalizzato.</p></div>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-img"><img src="https://lumixartsalento.tiiny.site/evento.png" alt="Cerimonie ed Eventi"></div>
+      <div class="servizio-body"><h3>Cerimonie ed Eventi</h3><p>Set completi per matrimoni, sagre e ricorrenze. Illuminiamo i tuoi momenti speciali.</p></div>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-img"><img src="https://lumixartsalento.tiiny.site/consegna.png" alt="Consegna in Italia"></div>
+      <div class="servizio-body"><h3>Consegna in Italia</h3><p>Imballiamo con cura ogni pezzo e consegniamo in tutto il territorio nazionale.</p></div>
+    </div>
+  </div>
+</section>
+ 
+<section class="rep">
+  <div class="rep-img"><img src="https://lumixartsalento.tiiny.site/preventivo.png" alt="Preventivo gratuito"></div>
+  <div class="rep-center">
+    <div class="rep-ico">🕐</div>
+    <div class="rep-text">
+      <h3>Preventivo gratuito in 24 ore</h3>
+      <p>Siamo sempre disponibili per rispondere alle tue domande e accompagnarti nella creazione della tua luminaria su misura, con professionalita e passione.</p>
+    </div>
+  </div>
+  <button id="btn-open-modal-2" class="btn-wa">💬 Contattaci ora</button>
+</section>
+ 
+<section class="perche">
+  <div class="section-title-center">
+    <div class="line-deco">Perche sceglierci</div>
+    <h2>LUMIXART fa la differenza</h2>
+  </div>
+  <div class="perche-grid">
+    <div class="perche-card"><span class="perche-icon">🤝</span><h3>Artigianato 100% Manuale</h3><p>Ogni luminaria e lavorata interamente a mano. Nessuna macchina puo replicare la cura dei nostri maestri artigiani.</p></div>
+    <div class="perche-card"><span class="perche-icon">🎨</span><h3>Personalizzazione Totale</h3><p>Collaboriamo con te in ogni fase: dal bozzetto alla scelta dei materiali, fino alla consegna del pezzo finito.</p></div>
+    <div class="perche-card"><span class="perche-icon">🎍</span><h3>Garanzia di Qualita</h3><p>Ogni pezzo e garantito. Utilizziamo solo materiali selezionati, nel rispetto della tradizione pugliese.</p></div>
+  </div>
+</section>
+ 
+<footer id="contatti">
+  <div class="footer-grid">
+    <div class="footer-col"><span class="f-icon">📍</span><div class="f-txt"><strong>LUMIXART</strong><span>Salento (LE)</span></div></div>
+    <div class="footer-col"><span class="f-icon">✉️</span><div class="f-txt"><strong><a href="mailto:lumixartsalento@gmail.com">lumixartsalento@gmail.com</a></strong><span>Risposta entro 24h</span></div></div>
+    <div class="footer-col"><span class="f-icon">📞</span><div class="f-txt"><strong>+39 366 9764421</strong><span>Lun-Sab 9:00-18:00</span><span style="display:block;font-size:.7rem;font-style:italic;">(Solo WhatsApp)</span></div></div>
+  </div>
+  <div class="footer-bottom">© 2025 LUMIXART — Tutti i diritti riservati · Artigianato pugliese</div>
+</footer>
+ 
+<div class="modal-overlay" id="modal-catalog">
+  <div class="modal-catalogo">
+    <div class="modal-cat-header">
+      <div>
+        <h2>📖 Catalogo Luminarie</h2>
+        <p>30 modelli disponibili — fatti a mano nel Salento</p>
+      </div>
+      <button class="modal-cat-close" id="btn-close-catalog">✕</button>
+    </div>
+    <div class="catalogo-grid" id="catalogo-grid"></div>
+  </div>
+</div>
+ 
+<div class="modal-overlay" id="modal">
+  <div class="modal-preventivo">
+    <button class="modal-close" id="btn-close-modal">✕</button>
+    <div id="form-wrap">
+      <h3>Richiedi un preventivo</h3>
+      <p class="modal-sub">Raccontaci la tua idea. Ti risponderemo entro 24 ore con una proposta personalizzata e gratuita.</p>
+      <form id="contact-form" action="https://formspree.io/f/xnjoywlj" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome e cognome *</label>
+            <input type="text" name="nome" placeholder="Mario Rossi" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="mario@email.it" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tipo di prodotto</label>
+          <select name="tipo">
+            <option value="">Seleziona...</option>
+            <option>Luminaria Tradizionale</option>
+            <option>Creazione Personalizzata</option>
+            <option>Set Cerimonia</option>
+            <option>Arredamento / Interior</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descrivi il tuo progetto</label>
+          <textarea name="messaggio" placeholder="Dimensioni, colori, occasione..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Invia richiesta</button>
+      </form>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <span class="s-icon">✨</span>
+      <h4>Richiesta inviata!</h4>
+      <p>Ti contatteremo entro 24 ore con il tuo preventivo su misura.</p>
+    </div>
+  </div>
+</div>
+ 
+<script>
+var prodotti = [
+  { foto:"girasole.jpeg",   nome:"Mezzosole",          dim:"67x33 cm",   lamp:"12 lampadine",  prezzo:"80 euro"  },
+  { foto:"cactus.jpeg",     nome:"Fico d india",        dim:"70x115 cm",  lamp:"29 lampadine",  prezzo:"180 euro" },
+  { foto:"fiore.jpeg",      nome:"Fiori di Luce",       dim:"50x70 cm",   lamp:"12 lampadine",  prezzo:"80 euro"  },
+  { foto:"cactus2.jpeg",    nome:"Mini d India",        dim:"30x31 cm",   lamp:"5 lampadine",   prezzo:"45 euro"  },
+  { foto:"pumo1.jpeg",      nome:"Pumo Sovrano",        dim:"44x48 cm",   lamp:"16 lampadine",  prezzo:"110 euro" },
+  { foto:"pumo2.jpeg",      nome:"Pumo Nobile dx",      dim:"16x17 cm",   lamp:"1 lampadina",   prezzo:"30 euro"  },
+  { foto:"pumo3.jpeg",      nome:"Pumo Paggio sx",      dim:"40x60 cm",   lamp:"1 lampadina",   prezzo:"25 euro"  },
+  { foto:"pumo4.jpeg",      nome:"Pumo Evo",            dim:"35x40 cm",   lamp:"fascia LED",    prezzo:"30 euro"  },
+  { foto:"dente.jpeg",      nome:"Inciso",              dim:"36x46 cm",   lamp:"6 lampadine",   prezzo:"50 euro"  },
+  { foto:"cuore.jpeg",      nome:"Passione",            dim:"30x25 cm",   lamp:"5 lampadine",   prezzo:"45 euro"  },
+  { foto:"cuore1.jpeg",     nome:"Amore",               dim:"22x27 cm",   lamp:"3 lampadine",   prezzo:"35 euro"  },
+  { foto:"cuore2.jpeg",     nome:"Battito",             dim:"2x17 cm",    lamp:"1 lampadina",   prezzo:"25 euro"  },
+  { foto:"lettera.jpeg",    nome:"Elle",                dim:"25x30 cm",   lamp:"fascia LED",    prezzo:"30 euro"  },
+  { foto:"lettera2.jpeg",   nome:"Kappa",               dim:"23x32 cm",   lamp:"fascia LED",    prezzo:"30 euro"  },
+  { foto:"angelo.jpeg",     nome:"Alma",                dim:"21x20 cm",   lamp:"1",             prezzo:"25 euro"  },
+  { foto:"angelo2.jpeg",    nome:"Aura",                dim:"21x20 cm",   lamp:"fascia LED",    prezzo:"30 euro"  },
+  { foto:"rosone1.jpeg",    nome:"Rosone della Luce",   dim:"45x45 cm",   lamp:"20 lampadine",  prezzo:"130 euro" },
+  { foto:"rosone2.jpeg",    nome:"Rosone Aureo",        dim:"46x46 cm",   lamp:"20 lampadine",  prezzo:"130 euro" },
+  { foto:"rosone4.jpeg",    nome:"Rosone Mediterraneo", dim:"50x50 cm",   lamp:"25 lampadine",  prezzo:"180 euro" },
+  { foto:"rosone3.jpeg",    nome:"Rosa Mediterranea",   dim:"50x50 cm",   lamp:"9 lampadine",   prezzo:"90 euro"  },
+  { foto:"stella.jpeg",     nome:"Christmas Star",      dim:"20x50 cm",   lamp:"3 lampadine",   prezzo:"35 euro"  },
+  { foto:"vischio.jpeg",    nome:"Mistletoe",           dim:"48x36 cm",   lamp:"7 lampadine",   prezzo:"175 euro" },
+  { foto:"albero1.jpeg",    nome:"Starlit Pine",        dim:"30x38 cm",   lamp:"10 lampadine",  prezzo:"70 euro"  },
+  { foto:"albero2.jpeg",    nome:"Evergreen Light",     dim:"25x36 cm",   lamp:"6 lampadine",   prezzo:"55 euro"  },
+  { foto:"albero3.jpeg",    nome:"Christmas Tree",      dim:"25x25 cm",   lamp:"1 lampadina",   prezzo:"25 euro"  },
+  { foto:"palla.jpeg",      nome:"Glow Ball",           dim:"26x30 cm",   lamp:"5 lampadine",   prezzo:"132 euro" },
+  { foto:"luminaria27.jpg", nome:"In fase di aggiornamento", dim:"35x45 cm", lamp:"- lampadine", prezzo:"- euro"  },
+  { foto:"luminaria28.jpg", nome:"In fase di aggiornamento", dim:"40x50 cm", lamp:"- lampadine", prezzo:"- euro"  },
+  { foto:"luminaria29.jpg", nome:"In fase di aggiornamento", dim:"45x35 cm", lamp:"- lampadine", prezzo:"- euro"  },
+  { foto:"luminaria30.jpg", nome:"In fase di aggiornamento", dim:"80x80 cm", lamp:"- lampadine", prezzo:"- euro"  }
+];
+ 
+function buildCatalog() {
+  var grid = document.getElementById('catalogo-grid');
+  if (grid.children.length > 0) return;
+  for (var i = 0; i < prodotti.length; i++) {
+    var p = prodotti[i];
+    var card = document.createElement('div');
+    card.className = 'prod-card';
+    var wrap = document.createElement('div');
+    wrap.className = 'prod-img-wrap';
+    wrap.innerHTML = '&#128302;';
+    var img = new Image();
+    img.src = p.foto;
+    img.alt = p.nome;
+    img.style.display = 'none';
+    (function(imgEl, wrapEl) {
+      imgEl.onload = function() { imgEl.style.display = 'block'; wrapEl.innerHTML = ''; wrapEl.appendChild(imgEl); };
+    })(img, wrap);
+    wrap.appendChild(img);
+    var body = document.createElement('div');
+    body.className = 'prod-body';
+    var nome = document.createElement('div');
+    nome.className = 'prod-name';
+    nome.textContent = p.nome;
+    var det1 = document.createElement('div');
+    det1.className = 'prod-detail';
+    det1.textContent = '📐 ' + p.dim;
+    var det2 = document.createElement('div');
+    det2.className = 'prod-detail';
+    det2.textContent = '💡 ' + p.lamp;
+    var details = document.createElement('div');
+    details.className = 'prod-details';
+    details.appendChild(det1);
+    details.appendChild(det2);
+    var price = document.createElement('div');
+    price.className = 'prod-price';
+    price.textContent = p.prezzo;
+    var btn = document.createElement('button');
+    btn.className = 'prod-btn';
+    btn.textContent = 'Richiedi preventivo';
+    (function(nomeProdotto) {
+      btn.addEventListener('click', function() {
+        closeCatalog();
+        openModal();
+        setTimeout(function() {
+          var msg = document.querySelector('#contact-form textarea[name="messaggio"]');
+          if (msg) msg.value = 'Sono interessato al modello: ' + nomeProdotto + '.\n\n';
+        }, 150);
+      });
+    })(p.nome);
+    body.appendChild(nome);
+    body.appendChild(details);
+    body.appendChild(price);
+    body.appendChild(btn);
+    card.appendChild(wrap);
+    card.appendChild(body);
+    grid.appendChild(card);
+  }
+}
+ 
+function openCatalog() {
+  buildCatalog();
+  document.getElementById('modal-catalog').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeCatalog() {
+  document.getElementById('modal-catalog').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+ 
+document.getElementById('btn-open-catalog').addEventListener('click', openCatalog);
+document.getElementById('btn-open-catalog-2').addEventListener('click', openCatalog);
+document.getElementById('btn-close-catalog').addEventListener('click', closeCatalog);
+document.getElementById('modal-catalog').addEventListener('click', function(e) { if (e.target === this) closeCatalog(); });
+document.getElementById('btn-open-modal').addEventListener('click', openModal);
+document.getElementById('btn-open-modal-2').addEventListener('click', openModal);
+document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+document.getElementById('modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.getElementById('btn-scroll-servizi').addEventListener('click', function() {
+  document.getElementById('servizi').scrollIntoView({ behavior: 'smooth' });
+});
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var form = e.target;
+  var data = new FormData(form);
+  fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+    .then(function() { showSuccess(); })
+    .catch(function() { showSuccess(); });
+});
+function showSuccess() {
+  document.getElementById('form-wrap').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+}
+</script>
+</body></html>
